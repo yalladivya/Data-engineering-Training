@@ -42,7 +42,7 @@ HAVING AVG(length) > 100;
 
 8.
 SELECT DATE(payment_date) AS payment_day,
-       SUM(amount) AS total_amount
+SUM(amount) AS total_amount
 FROM payment
 GROUP BY DATE(payment_date)
 HAVING COUNT(*) > 100;
@@ -73,8 +73,7 @@ WHERE actor_id IN (
     SELECT actor_id
     FROM film_actor
     GROUP BY actor_id
-    HAVING COUNT(film_id) > 10
-);
+    HAVING COUNT(film_id) > 10);
 
 13.
 SELECT title, rental_rate, length
@@ -84,7 +83,7 @@ LIMIT 5;
 
 14.
 SELECT c.customer_id, c.first_name, c.last_name,
-       COUNT(r.rental_id) AS total_rentals
+COUNT(r.rental_id) AS total_rentals
 FROM customer c
 LEFT JOIN rental r
 ON c.customer_id = r.customer_id
@@ -92,12 +91,10 @@ GROUP BY c.customer_id, c.first_name, c.last_name
 ORDER BY total_rentals DESC;
 
 15.
-
 SELECT title
 FROM film
 WHERE film_id NOT IN (
     SELECT i.film_id
     FROM inventory i
     JOIN rental r
-    ON i.inventory_id = r.inventory_id
-);
+    ON i.inventory_id = r.inventory_id);
